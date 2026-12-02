@@ -12,7 +12,7 @@ metadata:
 
 # Dialyne phone call (France)
 
-Dialyne gives you a phone line in France. You describe a task; Dialyne's French-speaking voice agent calls the number, introduces itself as the user's virtual assistant (it never denies being an AI), navigates the phone menu, waits on hold, talks to the person, and you get back a written outcome and summary. No audio is returned.
+Dialyne is the phone line for AI agents, built for France. You describe a task; Dialyne's French-speaking voice agent calls the number, introduces itself as the user's virtual assistant (it never denies being an AI), navigates the phone menu, waits on hold, talks to the person, and you get back a written outcome and summary. No audio is returned.
 
 ## Before calling
 1. The user must have asked for this call. If you found the number yourself (web search, memory, a document), show it to the user and get a yes first.

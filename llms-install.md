@@ -50,7 +50,7 @@ Call `get_account_balance`. It returns `talk_minutes_left`. If it fails with `un
 
 ## Rules you must follow
 - France only (+33). Calls at any time the user chooses; automatic retries stay within 08:00–21:00 (callee's time).
-- Cost: 0.20 € per minute of conversation, billed per second, from your human's prepaid credit (Starter: credits valid 30 days after each top-up); busy and unanswered calls are free; the phone number is free while the account is active (https://dialyne.com/tarifs/).
+- Cost: 0.20 € per minute of conversation, billed per second, from your human's prepaid credit; busy and unanswered calls are free; the phone number is free while the account is active (https://dialyne.com/tarifs/).
 - The voice agent says it is an AI calling on behalf of your human ("Hello, this is Léa, <name>'s virtual assistant"). Your human may customise how it introduces itself (`configure_agent_identity`); a deviation from the recommended settings needs their explicit acceptance of a warning, which you show them word for word. Do not ask it to hide being an AI on your own. Only exception: your human confirms the callee already knows an AI will call (`ai_disclosure: "callee_already_informed"` + `callee_informed_confirmation`, logged; see compliance.md). It never denies being an AI.
 - No marketing, prospecting, surveys, mass calling, threats, harassment or impersonation (unlawful in France, refused).
 - Codes and card details: your human decides. Pass one on only when the call needs it, write it as `[secret: value]` (masked in what Dialyne stores), and prefer `transfer_call_to_user` for a payment.

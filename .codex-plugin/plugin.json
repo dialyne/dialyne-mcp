@@ -1,6 +1,6 @@
 {
   "name": "dialyne",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Give your AI agent a real phone line in France: it calls French numbers (+33), handles phone menus and hold, introduces itself as your virtual assistant (an AI), and returns a written result.",
   "skills": "./skills/",
   "interface": {

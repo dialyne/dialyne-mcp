@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dialyne",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Give your AI agent a real phone line in France: it calls French numbers (+33), handles phone menus and hold, says it is an AI, and returns a written result.",
   "author": {
     "name": "Dialyne",
