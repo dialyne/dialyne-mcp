@@ -77,7 +77,7 @@ Code examples: [curl](examples/curl/), [Python](examples/python/), [TypeScript](
 
 ## Responsible use policy
 - Recommended identity by default: the agent introduces itself as the user's virtual assistant and says it is an AI whenever asked. The user can change this with `configure_agent_identity`; a change away from the recommended settings only applies after the user accepts a warning, which is logged, and the user is then responsible for those settings. One rule never changes: the agent never denies being an AI. Agents must show the warning to their user and never accept it on their behalf.
-- Calls are placed whenever the user asks, day or night; automatic retries (busy line, no answer) stay within 08:00–21:00 in the callee's time zone; a callback time the callee asks for is kept as they said it.
+- Calls are placed when the user asks, now or at the time they schedule, day or night: no calling-hours window is imposed on them. A busy or unanswered call is free and is not called again automatically: `get_call` shows `callback_suggested` and the agent asks the user before calling back. In a batch, calls still waiting 15 minutes after the requested time are placed between 08:00 and 21:00 (callee's time).
 - Calls the user asked for only. Marketing, prospecting, surveys and mass calling are refused (in line with French Consumer Code art. L223-1 on phone canvassing), as are threats, harassment and impersonation.
 - Codes and card details: the user decides. Write a value as `[secret: value]` and Dialyne masks it in what it stores (card numbers are masked automatically); for a payment, prefer handing the call to the user.
 - At most 5 calls per number per day across all customers; a person who asks not to be called again is blocked for every customer.

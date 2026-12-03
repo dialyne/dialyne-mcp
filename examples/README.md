@@ -2,7 +2,7 @@
 
 All examples read the API key from `DIALYNE_API_KEY` (create one in your Dialyne account › API keys). Never hard-code a key or put it in a URL.
 
-Examples that start a call place a **real phone call** to the number you give: only call numbers you are allowed to call, for a task the user asked for. Calls are placed whenever you ask, day or night, so choose a suitable time for the person called; automatic retries stay within 08:00–21:00 in the callee's time zone, and a callback time the callee asks for is kept.
+Examples that start a call place a **real phone call** to the number you give: only call numbers you are allowed to call, for a task the user asked for. Calls are placed whenever you ask, day or night, so choose a suitable time for the person called; busy or unanswered calls are not called again automatically (the user decides whether to call back).
 
 | Folder | What | Run |
 |---|---|---|

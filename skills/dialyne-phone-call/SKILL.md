@@ -2,7 +2,7 @@
 name: dialyne-phone-call
 description: Place a real phone call to a business or person in France (+33) for the user with Dialyne, then report the written result. Use when the user asks you to phone, call, ring or contact by phone someone in France - book a table, make or move an appointment, cancel or follow up an order, ask a shop or office a question. Dialyne's voice agent introduces itself as the user's virtual assistant (an AI), handles phone menus and hold, and asks you if it needs information during the call. Do not use for numbers outside France, emergencies, marketing, prospecting or mass calling.
 license: MIT
-compatibility: Needs the Dialyne MCP server (https://mcp.dialyne.com/mcp, OAuth or API key) or HTTPS access to the Dialyne REST API with an API key in DIALYNE_API_KEY. Calls whenever the user asks; automatic retries 08:00-21:00 in the callee's time zone.
+compatibility: Needs the Dialyne MCP server (https://mcp.dialyne.com/mcp, OAuth or API key) or HTTPS access to the Dialyne REST API with an API key in DIALYNE_API_KEY. Calls whenever the user asks; no automatic retries (the user decides any callback).
 metadata:
   author: Dialyne
   version: "1.1.0"
@@ -35,7 +35,7 @@ Dialyne is the phone line for AI agents, built for France. You describe a task; 
 3. If `pending_question` appears, answer within 45 seconds with `answer_call_question(call_id, answer)`. Use information the user gave you; if you do not have it, ask the user right away and relay their exact words. Never invent personal data.
 4. When `done` is `true`, tell the user the `outcome` and `summary`. Use `get_call(..., response_format="detailed")` if they want the transcript.
 
-Outcomes: `success`, `failed`, `voicemail`, `no_answer`, `busy` (retried once automatically after 15 min, between 08:00 and 21:00 callee's time, free), `callback_requested`.
+Outcomes: `success`, `failed`, `voicemail`, `no_answer`, `busy` (free, not called again automatically: ask the user before calling back), `callback_requested`.
 
 Other tools:
 - `transfer_call_to_user(call_id, user_phone_number)`: the user wants to talk themselves and can pick up now.
@@ -47,7 +47,7 @@ Other tools:
 - `place_batch_calls(phone_numbers, task)` and `get_batch_calls(batch_id)`: the same call to a list of numbers the user gave (Pro and Enterprise plans, 100 at most), then its results. Never for marketing or mass calling.
 - `configure_agent_identity(...)`: read or change how the agent introduces itself (first name, tone, opening line, answer to "who is calling?", introduction, AI mention in the opening). Name and tone change freely. Any other change returns a warning (`responsibility_acceptance_required`) and changes nothing: show the warning to the user word for word and call again with `accept_responsibility=true` and `warning_version` only if the user explicitly accepts. Never accept it yourself. For a one-off greeting, put it in the `task` instead.
 
-Calling hours: a call the user asks for is placed straight away or at `scheduled_at`, day or night. Automatic retries (busy line, no answer, "call back later" without a time) stay within 08:00-21:00 in the callee's time zone; when the callee gives a precise callback time, the callback is placed at that time. If a call comes back with `status: scheduled` and `scheduled_for`, tell the user when it will happen instead of waiting.
+Calling hours: a call the user asks for is placed straight away or at `scheduled_at`, day or night. A busy or unanswered call is not called again automatically: on `callback_suggested`, ask the user before calling back. If the callee asks to be called back (at a given time or later), report it to the user, who decides. If a call comes back with `status: scheduled` and `scheduled_for`, tell the user when it will happen instead of waiting.
 
 ## Errors (tool results with isError)
 - `insufficient_credit`: tell the user to add credit from their Dialyne account. Do not retry until they confirm.
